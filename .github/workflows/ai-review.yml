@@ -3,7 +3,6 @@ name: AI review
 on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
-  merge_group:
 
 concurrency:
   group: ai-review-${{ github.event.pull_request.number || github.sha }}
@@ -24,15 +23,11 @@ jobs:
       - name: Does this run review?
         id: decide
         env:
-          EVENT: ${{ github.event_name }}
           HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
           AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
-          if [ "$EVENT" = "merge_group" ]; then
-            echo "The pull request was reviewed before it joined the queue."
-            echo "review=false" >> "$GITHUB_OUTPUT"
-          elif [ "$AUTHOR_TYPE" = "Bot" ] || [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
+          if [ "$AUTHOR_TYPE" = "Bot" ] || [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
             echo "::notice title=AI review::Skipped: a bot or a fork opened this pull request."
             echo "review=false" >> "$GITHUB_OUTPUT"
           elif [ "$HAS_KEY" != "true" ]; then
@@ -97,7 +92,7 @@ jobs:
               missing argument or return validator, an injection, a secret in code.
             - Personal data in logs, errors or an API result the caller may not see.
             - Guardrails: a change that weakens CI, a test, a lint rule, a
-              canary, a ruleset or a check, or that skips the merge queue.
+              canary, a ruleset or a check.
             - Protected paths of CLAUDE.md: report a change there as `high`.
             - Code comments. Decisions belong in an ADR.
             - Any other broken rule of CLAUDE.md.

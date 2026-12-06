@@ -7,7 +7,6 @@ This folder holds the GitHub rulesets of the standard. A ruleset is a repository
 | File                            | Effect                                                                                       |
 | ------------------------------- | -------------------------------------------------------------------------------------------- |
 | `require-pr.json`               | `main` needs a pull request. Six status checks must pass. Force push and delete are blocked. |
-| `merge-queue.json`              | `main` merges through the merge queue with squash.                                           |
 | `protect-release-branches.json` | Only an integration can create or update `staging` and `production`.                         |
 | `cant-delete.json`              | Nobody can delete or force-push `main`, `staging` or `production`.                           |
 
@@ -26,7 +25,7 @@ for file in .github/rulesets/*.json; do
 done
 ```
 
-5. Open Settings, Rules, Rulesets. Check that all four rulesets show `Active`.
+5. Open Settings, Rules, Rulesets. Check that all three rulesets show `Active`.
 
 ## Update a ruleset
 

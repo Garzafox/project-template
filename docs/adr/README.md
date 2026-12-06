@@ -29,3 +29,5 @@ One file holds one decision. Name it `NNNN-short-title.md`. Copy `0000-template.
 | 0017 | Merge trust: who merges a pull request     |
 | 0018 | Owner path check                           |
 | 0019 | Lighthouse budget and pull request comment |
+| 0020 | One table for area imports                 |
+| 0021 | PostHog observability, off without a key   |

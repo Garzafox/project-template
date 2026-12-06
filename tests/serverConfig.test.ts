@@ -20,6 +20,8 @@ describe('server config', () => {
       appEnv: 'development',
       sourceCommit: undefined,
       convexUrl: undefined,
+      posthogToken: undefined,
+      posthogHost: undefined,
     })
   })
 

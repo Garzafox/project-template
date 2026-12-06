@@ -7,6 +7,8 @@ const schema = z.object({
   APP_ENV: z.enum(APP_ENVS).default('development'),
   SOURCE_COMMIT: z.string().min(1).optional(),
   VITE_CONVEX_URL: z.url().optional(),
+  VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: z.string().min(1).optional(),
+  VITE_PUBLIC_POSTHOG_HOST: z.url().optional(),
 })
 
 export type ServerConfig = Readonly<{
@@ -14,6 +16,8 @@ export type ServerConfig = Readonly<{
   appEnv: (typeof APP_ENVS)[number]
   sourceCommit: string | undefined
   convexUrl: string | undefined
+  posthogToken: string | undefined
+  posthogHost: string | undefined
 }>
 
 export class EnvConfigError extends Error {
@@ -43,6 +47,8 @@ export function parseServerConfig(source: Readonly<Record<string, string | undef
     appEnv: env.APP_ENV,
     sourceCommit: env.SOURCE_COMMIT,
     convexUrl: env.VITE_CONVEX_URL,
+    posthogToken: env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN,
+    posthogHost: env.VITE_PUBLIC_POSTHOG_HOST,
   })
 }
 

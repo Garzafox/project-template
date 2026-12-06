@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildCsp, convexHost, securityHeaders } from '../server/headers.ts'
+import { buildCsp, convexHost, posthogOrigins, securityHeaders } from '../server/headers.ts'
 
 describe('convexHost', () => {
   it('accepts https URLs only', () => {
@@ -42,5 +42,42 @@ describe('securityHeaders', () => {
     }
     expect(headers['X-Content-Type-Options']).toBe('nosniff')
     expect(headers['Strict-Transport-Security']).toMatch(/max-age=\d{8,}/)
+  })
+})
+
+describe('PostHog in the CSP', () => {
+  const key = 'VITE_PUBLIC_POSTHOG_PROJECT_TOKEN'
+  const host = 'VITE_PUBLIC_POSTHOG_HOST'
+
+  it('adds no PostHog origin without a token', () => {
+    expect(posthogOrigins({})).toEqual([])
+    expect(posthogOrigins({ [host]: 'https://eu.i.posthog.com' })).toEqual([])
+    expect(buildCsp({})).not.toContain('posthog')
+  })
+
+  it('allows the default cloud host and its assets host', () => {
+    expect(posthogOrigins({ [key]: 'phc_test' })).toEqual([
+      'https://us.i.posthog.com',
+      'https://us-assets.i.posthog.com',
+    ])
+    const csp = buildCsp({ [key]: 'phc_test' })
+    expect(csp).toContain(
+      "script-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com",
+    )
+    expect(csp).toContain('connect-src')
+  })
+
+  it('allows only the host of a self-hosted PostHog', () => {
+    expect(posthogOrigins({ [key]: 'phc_test', [host]: 'https://ph.example.org' })).toEqual([
+      'https://ph.example.org',
+    ])
+  })
+
+  it('refuses a host that is not https', () => {
+    expect(posthogOrigins({ [key]: 'phc_test', [host]: 'http://ph.example.org' })).toEqual([])
+  })
+
+  it('refuses a host that is not a URL', () => {
+    expect(posthogOrigins({ [key]: 'phc_test', [host]: 'nope' })).toEqual([])
   })
 })
