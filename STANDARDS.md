@@ -142,11 +142,11 @@ The template has no deploy workflow, because the host differs by project. Add `p
 
 ## 10. Data and privacy
 
-|       |                                                                                                                                                                                                 |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rule  | Keep a personal data inventory. Support ARCO requests (access, rectification, cancellation, opposition). Logs and audit rows hold no personal data. A privacy notice states the facts.          |
-| Check | `convex/lib/wideEvent.test.ts` tests the scrubber. Per project, add: a test that each personal field is in the inventory, tests for export and erasure, and a test of the privacy notice facts. |
-| Why   | Projects hold personal data. Some can hold data of minors.                                                                                                                                      |
+|       |                                                                                                                                                                                                                                                                                                    |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rule  | Keep a personal data inventory. Support ARCO requests (access, rectification, cancellation, opposition). Logs and audit rows hold no personal data. A privacy notice states the facts.                                                                                                             |
+| Check | `convex/lib/wideEvent.test.ts` tests the scrubber. `tests/personalData.test.ts` fails when a schema field is not in `convex/lib/personalData.ts` and when the inventory names a field that does not exist. Per project, add: tests for export and erasure, and a test of the privacy notice facts. |
+| Why   | Projects hold personal data. Some can hold data of minors.                                                                                                                                                                                                                                         |
 
 Runbooks `docs/runbooks/arco-requests.md` and `docs/runbooks/breach.md` are drafts for counsel. A lawyer must review them before use. This file is not legal advice.
 
