@@ -10,7 +10,7 @@ export function protectedPaths(text: string): string[] {
   const start = text.indexOf('## Protected paths')
   const end = text.indexOf('\n#', start + 1)
   const section = text.slice(start, end === -1 ? undefined : end)
-  return [...section.matchAll(/^\d+\. .*$/gm)]
+  return [...section.matchAll(/^\|.*$/gm)]
     .flatMap((line) => [...line[0].matchAll(/`([^`]+)`/g)])
     .map((m) => m[1] ?? '')
 }
