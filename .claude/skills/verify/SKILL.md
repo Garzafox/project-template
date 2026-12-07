@@ -25,7 +25,15 @@ Use this skill to prove a change. Run the app, drive the changed flow like a use
 ## With a backend
 
 1. Copy `.env.example` to `.env.local`. Set `VITE_CONVEX_URL` to a development deployment. Never use production.
-2. Run `pnpm dev` instead of steps 3 and 4.
+2. Run `pnpm dev` instead of steps 3 and 4. The app is at `http://localhost:5173`.
+3. Skip step 5. The Vite dev server answers `/healthz` with the HTML page and sends no security headers. Check the page itself.
+4. Step 8 starts its own server on port 4173, so it does not test the dev server.
+
+## Features
+
+| Feature      | Page                       |
+| ------------ | -------------------------- |
+| Update toast | `features/update-toast.md` |
 
 ## Rules
 
