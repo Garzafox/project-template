@@ -142,11 +142,11 @@ The template has no deploy workflow, because the host differs by project. Add `p
 
 ## 10. Data and privacy
 
-|       |                                                                                                                                                                                                 |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rule  | Keep a personal data inventory. Support ARCO requests (access, rectification, cancellation, opposition). Logs and audit rows hold no personal data. A privacy notice states the facts.          |
-| Check | `convex/lib/wideEvent.test.ts` tests the scrubber. Per project, add: a test that each personal field is in the inventory, tests for export and erasure, and a test of the privacy notice facts. |
-| Why   | Projects hold personal data. Some can hold data of minors.                                                                                                                                      |
+|       |                                                                                                                                                                                                                                                                                                    |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rule  | Keep a personal data inventory. Support ARCO requests (access, rectification, cancellation, opposition). Logs and audit rows hold no personal data. A privacy notice states the facts.                                                                                                             |
+| Check | `convex/lib/wideEvent.test.ts` tests the scrubber. `tests/personalData.test.ts` fails when a schema field is not in `convex/lib/personalData.ts` and when the inventory names a field that does not exist. Per project, add: tests for export and erasure, and a test of the privacy notice facts. |
+| Why   | Projects hold personal data. Some can hold data of minors.                                                                                                                                                                                                                                         |
 
 Runbooks `docs/runbooks/arco-requests.md` and `docs/runbooks/breach.md` are drafts for counsel. A lawyer must review them before use. This file is not legal advice.
 
@@ -182,7 +182,7 @@ Runbooks `docs/runbooks/arco-requests.md` and `docs/runbooks/breach.md` are draf
 | Rule   | PostHog tracks errors and web vitals in the browser and errors on the server. Each report carries `environment` and `release`. Web vitals carry `ssr`. Everything is off when `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` is empty. An alert on exceptions per hour reaches two people. |
 | Check  | `src/global/monitoring.test.ts`, `tests/serverMonitoring.test.ts`, `tests/serverHeaders.test.ts`.                                                                                                                                                                               |
 | Why    | An error that no one sees is never fixed. A template that needs an account cannot run on day one.                                                                                                                                                                               |
-| Source | ADR 0021. `docs/runbooks/alerts.md`.                                                                                                                                                                                                                                            |
+| Source | ADR 0022. `docs/runbooks/alerts.md`.                                                                                                                                                                                                                                            |
 
 ## 14. Internationalization
 

@@ -1,4 +1,4 @@
-# 0021. PostHog observability, off without a key
+# 0022. PostHog observability, off without a key
 
 Status: accepted
 Date: 2026-12-06

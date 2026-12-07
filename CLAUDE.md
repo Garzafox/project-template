@@ -112,21 +112,39 @@ A test or a lint rule enforces each rule below. A rule that nothing enforces is 
 
 Add a route to `ROUTES` in `e2e/a11y.spec.ts` when you add a public screen.
 
+## Agent work rules
+
+These rules apply to each agent. They hold even when your prompt does not repeat them.
+
+1. Create a worktree only under `.claude/worktrees/<name>` in this checkout. Never create it next to the checkout, for example `git worktree add ../<name>`.
+2. Put temporary files (PR bodies, comment bodies, notes) only in a folder that no other agent uses. Run `scripts/pr-body.sh dir` to get one. Never use a fixed shared path such as `/tmp/pr-body.md`. Other agents run at the same time and overwrite it.
+3. Change a PR description with `scripts/pr-body.sh edit <PR> <file>`. The script refuses a file in a shared folder. It also refuses a PR number that is not the PR of your current branch.
+4. After you open a PR, watch it until it is merged or until it waits for the owner. Fix each failed check and each conflict. Read the `AI review` comment and each review comment after every push. Fix each finding, or reply on the PR with the reason. Do not report the PR as done while a check runs or fails.
+5. Other agents work in this repo at the same time. If `main` changes, rebase your branch and fix the conflicts.
+6. Do not push to `main`, `staging` or `production`. Do not use `--admin`.
+7. Staging and production are read-only for an agent.
+   - Do not write data to staging or production.
+   - Do not run a seed or reset command against them.
+   - Do not read the environment or the secrets of a deployed application on the host.
+8. A change to a path in "Protected paths" waits for the owner. Add the label `owner-merge`. See "The `owner-merge` label".
+
 ## Merge rule
 
-PLACEHOLDER: the owner decides this rule for each project. Until then, agents do not merge pull requests. The owner merges. When the owner allows agent merges, replace this section and state the conditions and the exceptions. See `docs/adr/0017-merge-trust.md` for the options. The `.claude/hooks/guard-main.py` hook blocks an agent write to `main`, `staging` and `production`.
+PLACEHOLDER: the owner decides this rule for each project. Until then, an agent never merges a pull request. Add the label `owner-merge` when all checks are green. The owner merges. When the owner allows agent merges, replace this section and state the conditions and the exceptions. See `docs/adr/0017-merge-trust.md` for the options. The `.claude/hooks/guard-main.py` hook blocks an agent write to `main`, `staging` and `production`.
 
 ## Protected paths
 
-The owner reviews each change to these paths. The AI review reports a change here as `high`.
+The owner reviews each change to these paths. The AI review reports a change here as `high`. `.github/CODEOWNERS` lists the same paths. `tests/codeowners.test.ts` fails when the table and `CODEOWNERS` differ.
 
-1. `.github/` (workflows, actions, rulesets, CODEOWNERS, Dependabot).
-2. `eslint.config.js`, `eslint-rules/`, `tooling/lint-canaries/`, `tsconfig.json`, `vitest.config.ts`.
-3. `convex/schema.ts`, `convex/lib/functions.ts`, `convex/lib/publicAllowlist.ts`.
-4. `server/` (headers and static server).
-5. `docs/runbooks/`.
-6. `CLAUDE.md` and `STANDARDS.md`.
-7. `.claude/hooks/` and `.claude/settings.json`.
+| Change                                  | Paths                                                                                              |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| CI/CD, rulesets, CODEOWNERS, Dependabot | `.github/`                                                                                         |
+| Lint, type and test configuration       | `eslint.config.js`, `eslint-rules/`, `tooling/lint-canaries/`, `tsconfig.json`, `vitest.config.ts` |
+| Convex schema, builders and allowlist   | `convex/schema.ts`, `convex/lib/functions.ts`, `convex/lib/publicAllowlist.ts`                     |
+| Headers and static server               | `server/`                                                                                          |
+| Runbooks                                | `docs/runbooks/`                                                                                   |
+| Rules for agents and standards          | `CLAUDE.md`, `STANDARDS.md`                                                                        |
+| Agent hooks and settings                | `.claude/hooks/`, `.claude/settings.json`                                                          |
 
 ### The `owner-merge` label
 
