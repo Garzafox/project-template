@@ -130,7 +130,15 @@ These rules apply to each agent. They hold even when your prompt does not repeat
 
 ## Merge rule
 
-PLACEHOLDER: the owner decides this rule for each project. Until then, an agent never merges a pull request. Add the label `owner-merge` when all checks are green. The owner merges. When the owner allows agent merges, replace this section and state the conditions and the exceptions. See `docs/adr/0017-merge-trust.md` for the options. The `.claude/hooks/guard-main.py` hook blocks an agent write to `main`, `staging` and `production`.
+An agent may merge its own pull request. Follow these rules:
+
+1. Merge only when all checks are green, every review finding is fixed or answered, and the pull request has no `owner-merge` label.
+2. Use a normal merge. Never use `--admin`. Never bypass a check.
+3. Retarget a stacked pull request to `main` before you merge it.
+4. A red check is not done, even when the failure comes from `main` or from another pull request. Rebase after the fix lands and watch CI again.
+5. The orchestrator starts a babysitter agent for any pull request that stays red.
+
+See `docs/adr/0017-merge-trust.md` (option A). The `.claude/hooks/guard-main.py` hook blocks an agent write to `main`, `staging` and `production`.
 
 ## Protected paths
 

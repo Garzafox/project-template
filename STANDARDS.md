@@ -216,7 +216,7 @@ Make these choices in the first issue of each project. Record each one in an ADR
 | Retention periods         | none                      | The project stores personal data.                                                               |
 | Auth provider             | none                      | The project has users. Keep the builders of ADR 0006.                                           |
 | Mutation tests            | off                       | The project has money, minors or health data.                                                   |
-| Merge rule for agents     | owner merges              | The owner allows agent merges. Edit `CLAUDE.md`.                                                |
+| Merge rule for agents     | agent merges when green   | The owner wants to merge each pull request. Edit the "Merge rule" in `CLAUDE.md`.               |
 | Deploy target             | none                      | Add promote workflows and call the health gate.                                                 |
 | Expected staging problems | none                      | Staging lacks a variable that production has. List each problem in code. The list only shrinks. |
 
