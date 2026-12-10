@@ -22,23 +22,24 @@ Node 26 or later and pnpm 10 are required.
 4. Run `pnpm run e2e`. If the browser download fails, set `E2E_CHROMIUM_PATH` to an installed Chromium or headless shell binary.
 5. Copy `.env.example` to `.env.local`. Fill `VITE_CONVEX_URL`.
 6. Run `pnpm dev` to start Convex and Vite.
+7. Optional: set `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` in `.env.local` to turn on error tracking. Without it, nothing is sent. See `docs/runbooks/alerts.md`.
 
 Without `VITE_CONVEX_URL` the app still runs. The home page shows that the backend is offline.
 
 ## Files
 
-| Path                                          | Content                                                                                  |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `STANDARDS.md`                                | The rule, the check and the reason for each axis.                                        |
-| `CLAUDE.md`                                   | Rules for agents, the merge rule, protected paths.                                       |
-| `GLOSSARY.md`                                 | Domain terms.                                                                            |
-| `DESIGN.md`, `PRODUCT.md`                     | Design tokens and product purpose.                                                       |
-| `docs/adr/`                                   | Decisions.                                                                               |
-| `docs/audits.md`, `docs/audit-task-prompt.md` | Weekly audit skill schedule and the scheduled-task prompt.                               |
-| `docs/runbooks/`                              | Rollback, ARCO and breach runbooks. The ARCO and breach runbooks are drafts for counsel. |
-| `.github/`                                    | Workflows, rulesets, Dependabot, CODEOWNERS, pull request template.                      |
-| `.claude/skills/verify/`                      | The skill that proves a change in the running app.                                       |
-| `tooling/lint-canaries/`                      | Bad code that proves each lint rule fires.                                               |
+| Path                                          | Content                                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `STANDARDS.md`                                | The rule, the check and the reason for each axis.                                                |
+| `CLAUDE.md`                                   | Rules for agents, the merge rule, protected paths.                                               |
+| `GLOSSARY.md`                                 | Domain terms.                                                                                    |
+| `DESIGN.md`, `PRODUCT.md`                     | Design tokens and product purpose.                                                               |
+| `docs/adr/`                                   | Decisions.                                                                                       |
+| `docs/audits.md`, `docs/audit-task-prompt.md` | Weekly audit skill schedule and the scheduled-task prompt.                                       |
+| `docs/runbooks/`                              | Rollback, alerts, ARCO and breach runbooks. The ARCO and breach runbooks are drafts for counsel. |
+| `.github/`                                    | Workflows, rulesets, Dependabot, CODEOWNERS, pull request template.                              |
+| `.claude/skills/verify/`                      | The skill that proves a change in the running app.                                               |
+| `tooling/lint-canaries/`                      | Bad code that proves each lint rule fires.                                                       |
 
 CI posts one coverage comment on each pull request. It shows the totals and the coverage of the changed files. Each push updates the same comment. See `STANDARDS.md`, section 3.
 

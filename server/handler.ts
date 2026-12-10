@@ -2,6 +2,7 @@ import { readFile, stat } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, join, normalize, sep } from 'node:path'
 import { securityHeaders, type Env } from './headers.ts'
+import type { ErrorReporter } from './monitoring.ts'
 
 const TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html; charset=utf-8',
@@ -14,7 +15,7 @@ const TYPES: Readonly<Record<string, string>> = {
   '.woff2': 'font/woff2',
 }
 
-export type HandlerOptions = { root: string; env: Env }
+export type HandlerOptions = { root: string; env: Env; reporter?: ErrorReporter | null }
 
 export function resolveFile(root: string, urlPath: string): string | null {
   const decoded = decodeURIComponent(urlPath.split('?')[0] ?? '/')
@@ -30,7 +31,7 @@ async function isFile(path: string): Promise<boolean> {
   }
 }
 
-export function createHandler({ root, env }: HandlerOptions) {
+export function createHandler({ root, env, reporter = null }: HandlerOptions) {
   const base = securityHeaders(env)
   const health = JSON.stringify({
     status: 'ok',
@@ -65,7 +66,8 @@ export function createHandler({ root, env }: HandlerOptions) {
   }
 
   return (request: IncomingMessage, response: ServerResponse): void => {
-    serve(request, response).catch(() => {
+    serve(request, response).catch((error: unknown) => {
+      reporter?.captureException(error, { source: 'request' })
       response.destroy()
     })
   }

@@ -3,9 +3,18 @@ import { z } from 'zod'
 const schema = z.object({
   VITE_CONVEX_URL: z.url().optional(),
   VITE_GIT_SHA: z.string().optional(),
+  VITE_APP_ENV: z.string().optional(),
+  VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: z.string().optional(),
+  VITE_PUBLIC_POSTHOG_HOST: z.url().optional(),
 })
 
-export type ClientEnv = Readonly<{ convexUrl: string | undefined; gitSha: string | undefined }>
+export type ClientEnv = Readonly<{
+  convexUrl: string | undefined
+  gitSha: string | undefined
+  appEnv: string | undefined
+  posthogToken: string | undefined
+  posthogHost: string | undefined
+}>
 
 export class ClientEnvError extends Error {
   readonly issues: readonly string[]
@@ -28,6 +37,9 @@ export function parseClientEnv(source: Readonly<Record<string, unknown>>): Clien
   return Object.freeze({
     convexUrl: parsed.data.VITE_CONVEX_URL,
     gitSha: parsed.data.VITE_GIT_SHA,
+    appEnv: parsed.data.VITE_APP_ENV,
+    posthogToken: parsed.data.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN,
+    posthogHost: parsed.data.VITE_PUBLIC_POSTHOG_HOST,
   })
 }
 

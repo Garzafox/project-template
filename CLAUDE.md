@@ -160,14 +160,14 @@ A pull request that changes a protected path waits for the owner. Follow these s
 
 1. Add the label `owner-merge` to the pull request.
 2. Keep all other checks green. Fix every finding of the AI review.
-3. Do not merge the pull request. Do not add it to the merge queue.
+3. Do not merge the pull request.
 4. Tell the owner that the pull request is ready.
 
 With the label, the `AI review` check turns each `protected-path` finding into a note ("Owner merges: <file>"). The check still fails on a serious finding of any other category (`bug`, `security`, `personal-data`, `guardrail`, `claude-md`). Without the label, a `protected-path` finding fails the check.
 
 Adding or removing the label runs the check again. It reuses the stored review of the same head commit and does not call the model again.
 
-The owner merges the pull request through the merge queue. The owner does not use the admin bypass. A hook on the machine of the owner blocks an agent from merging a pull request that has this label.
+The owner merges the pull request. The owner does not use the admin bypass. A hook on the machine of the owner blocks an agent from merging a pull request that has this label.
 
 ## Layers
 

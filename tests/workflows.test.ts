@@ -120,8 +120,10 @@ describe('workflow hardening', () => {
     expect(actionProblems(readFileSync(file, 'utf8'))).toEqual([])
   })
 
-  it.each(['ci.yml', 'pr-evidence.yml', 'ai-review.yml'])('%s runs in the merge queue', (name) => {
-    expect(triggers(parseWorkflow(read(`.github/workflows/${name}`)))).toContain('merge_group')
+  it.each(workflows)('%s has no merge_group trigger', (file) => {
+    expect(triggers(parseWorkflow(read(join('.github/workflows', file))))).not.toContain(
+      'merge_group',
+    )
   })
 
   it('posts one coverage comment on a pull request from this repository', () => {

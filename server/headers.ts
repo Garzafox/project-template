@@ -10,12 +10,30 @@ export function convexHost(url: string | undefined): string | null {
   }
 }
 
+const POSTHOG_DEFAULT_HOST = 'https://us.i.posthog.com'
+const POSTHOG_CLOUD_SUFFIX = '.i.posthog.com'
+
+export function posthogOrigins(env: Env): string[] {
+  if (!env['VITE_PUBLIC_POSTHOG_PROJECT_TOKEN']) return []
+  try {
+    const parsed = new URL(env['VITE_PUBLIC_POSTHOG_HOST'] ?? POSTHOG_DEFAULT_HOST)
+    if (parsed.protocol !== 'https:') return []
+    const assets = parsed.host.endsWith(POSTHOG_CLOUD_SUFFIX)
+      ? [`https://${parsed.host.replace(POSTHOG_CLOUD_SUFFIX, `-assets${POSTHOG_CLOUD_SUFFIX}`)}`]
+      : []
+    return [parsed.origin, ...assets]
+  } catch {
+    return []
+  }
+}
+
 export function buildCsp(env: Env): string {
   const host = convexHost(env['VITE_CONVEX_URL'])
-  const connect = ["'self'", ...(host ? [`https://${host}`, `wss://${host}`] : [])]
+  const posthog = posthogOrigins(env)
+  const connect = ["'self'", ...(host ? [`https://${host}`, `wss://${host}`] : []), ...posthog]
   const directives: [string, string[]][] = [
     ['default-src', ["'self'"]],
-    ['script-src', ["'self'"]],
+    ['script-src', ["'self'", ...posthog]],
     ['style-src', ["'self'"]],
     ['img-src', ["'self'", 'data:']],
     ['font-src', ["'self'"]],

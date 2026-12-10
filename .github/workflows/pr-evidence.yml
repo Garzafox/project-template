@@ -3,7 +3,6 @@ name: PR evidence
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize, ready_for_review]
-  merge_group:
 
 concurrency:
   group: pr-evidence-${{ github.event.pull_request.number || github.sha }}
@@ -37,7 +36,3 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: node scripts/pr-evidence-cli.ts "$PR_NUMBER"
-
-      - name: Merge queue entry
-        if: github.event_name == 'merge_group'
-        run: echo "The pull request passed the evidence gate before it joined the queue."

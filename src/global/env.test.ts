@@ -27,7 +27,13 @@ describe('client env', () => {
   it('drops every variable that is not in the schema', () => {
     const env = parseClientEnv({ VITE_CONVEX_URL: 'https://a.convex.cloud', DB_SECRET: 'hunter2' })
     expect(JSON.stringify(env)).not.toContain('hunter2')
-    expect(Object.keys(env)).toEqual(['convexUrl', 'gitSha'])
+    expect(Object.keys(env)).toEqual([
+      'convexUrl',
+      'gitSha',
+      'appEnv',
+      'posthogToken',
+      'posthogHost',
+    ])
   })
 
   it('exports a frozen object', () => {

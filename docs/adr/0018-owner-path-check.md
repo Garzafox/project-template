@@ -16,8 +16,8 @@ A pull request can also change `.github/CODEOWNERS` or the check itself. The che
 3. The workflow installs no dependency. It calls the toolchain action with `install: 'false'`. Node runs the script `.github/actions/owner-path-check/check.ts` directly.
 4. The script reads CODEOWNERS at the merge base. A pull request cannot remove its own rule.
 5. The script fails and names each changed owner path when the label `owner-merge` is missing.
-6. `tests/workflows.test.ts` parses each workflow as YAML. It checks pins, permissions, timeouts, `merge_group` and the rules for `owner-path.yml`. Canary workflows in `tests/fixtures/workflow-canary/` prove that each rule can fail.
-7. The workflow has no `merge_group` trigger. Before the owner makes `Owner path` a required check, the owner adds a pass for the merge queue.
+6. `tests/workflows.test.ts` parses each workflow as YAML. It checks pins, permissions, timeouts, the absence of `merge_group` and the rules for `owner-path.yml`. Canary workflows in `tests/fixtures/workflow-canary/` prove that each rule can fail.
+7. The workflow has no `merge_group` trigger. The template does not use a merge queue.
 
 ## Consequences
 
