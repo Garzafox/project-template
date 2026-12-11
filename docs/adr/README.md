@@ -32,3 +32,4 @@ One file holds one decision. Name it `NNNN-short-title.md`. Copy `0000-template.
 | 0020 | One table for area imports                   |
 | 0021 | Personal data inventory with a coverage test |
 | 0022 | PostHog observability, off without a key     |
+| 0023 | Jitless Zod in the browser                   |
