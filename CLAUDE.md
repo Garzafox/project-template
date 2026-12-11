@@ -30,6 +30,21 @@ This file tells an agent how to work in this repository. Read `STANDARDS.md` for
 12. A bug fix names the bug class and the guard in the issue and in the pull request. Add a row to `docs/bug-classes.md` for a new class. See `STANDARDS.md`, section 16.
 13. When a change improves a standard, also open a pull request in `Garzafox/project-template`. See `STANDARDS.md`, "Keep in sync".
 
+## Agent merges
+
+An agent may squash-merge its own pull request when all these conditions are true:
+
+1. All checks are green. Do not merge while a check runs or fails.
+2. Each `AI review` finding and each review comment has a fix or a reply.
+3. No changed file is an owner path.
+4. The pull request has no `owner-merge` label.
+
+Run `gh pr merge <number> --squash --delete-branch`. Do not use `--admin`. Do not use a merge queue.
+
+An owner path is a path in `.github/CODEOWNERS`. A pull request that changes one gets the `owner-merge` label. Do not merge it. The owner merges it. A project that uses this template lists its own owner paths here.
+
+The full agent brief and the loop limits are in `docs/inner-loop.md`.
+
 ## Convex plan
 
 Projects made from this template use the Convex Professional (Pro) plan. Do not ask the owner which plan is in use.
@@ -56,6 +71,7 @@ An issue with the `question` label needs a round of exploration with the owner b
 | Design tokens and components               | `DESIGN.md`           |
 | One decision for each file                 | `docs/adr/`           |
 | Bug classes, guards and the monthly review | `docs/bug-classes.md` |
+| Agent brief, merge rule and loop limits    | `docs/inner-loop.md`  |
 | Postmortems                                | `docs/postmortems/`   |
 | Security requirement map                   | `docs/asvs.md`        |
 | Steps for incidents and requests           | `docs/runbooks/`      |
