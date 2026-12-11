@@ -1,0 +1,11 @@
+version: 1
+posthog:
+  project_id: 0
+  environments:
+    - production
+caps:
+  issues_per_day: 3
+  open_issues: 10
+spike:
+  min_events: 20
+  window_hours: 1
