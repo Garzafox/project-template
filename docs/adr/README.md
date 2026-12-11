@@ -33,3 +33,4 @@ One file holds one decision. Name it `NNNN-short-title.md`. Copy `0000-template.
 | 0021 | Personal data inventory with a coverage test |
 | 0022 | PostHog observability, off without a key     |
 | 0023 | Jitless Zod in the browser                   |
+| 0024 | Outer loop: one watcher files issues         |

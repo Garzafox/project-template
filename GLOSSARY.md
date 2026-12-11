@@ -16,6 +16,9 @@ This file holds the domain terms of the project. Use these terms in code, issues
 | Canary                  | A file with bad code that proves a lint rule still fires.                                                                            | Fixture, sample        |
 | Personal data inventory | The file `convex/lib/personalData.ts`. It classifies each schema field as personal data or not, with retention and erasure handling. | PII list, data map     |
 | Ratchet                 | A check that lets a count go down and never up.                                                                                      | Budget                 |
+| Inner loop              | The owner, the orchestrator, coding agents, the board and pull requests. They work on the code.                                      | Dev loop               |
+| Outer loop              | The watchers that turn outside signals into issues for the inner loop. See `docs/outer-loop.md`.                                     | Feedback loop          |
+| Watcher                 | A scheduled task that reads one outside signal and files capped issues. It never starts an agent.                                    | Bot, monitor           |
 
 ## Rules
 
